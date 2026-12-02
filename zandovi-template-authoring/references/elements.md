@@ -202,7 +202,7 @@ Origin: top-left. Fields below are in addition to `BaseElement`. unsupportedFiel
 | `type` | image | yes |  |
 | `src` | string | yes |  |
 | `crop` | ImageCrop | no |  |
-| `filters` | ImageFilters | no |  |
+| `filters` | ImageFilters | no | Accepted and stored, but rendered by neither the editor nor the renderer. |
 | `cornerRadius` | number | yes | >= 0 |
 | `isPlaceholder` | boolean \| null | no |  |
 | `variableName` | string \| null | no |  |
