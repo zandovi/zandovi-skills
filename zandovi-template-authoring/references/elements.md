@@ -239,7 +239,7 @@ Origin: top-left. Does not extend BaseElement (no fill/stroke); `children` are e
 
 ## `qrcode`
 
-QR code encoding data (or the variable value) in darkColor on lightColor; keep it square.
+QR code encoding data (or the variable value) in darkColor on lightColor, drawn as a square of min(width, height), centred in the box; keep it square.
 
 Origin: top-left. Fields below are in addition to `BaseElement`. unsupportedFields: `logoSrc`, `logoSize`, `logoPadding`.
 
