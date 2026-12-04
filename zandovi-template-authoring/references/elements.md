@@ -74,28 +74,28 @@ Origin: centre. Fields below are in addition to `BaseElement`. unsupportedFields
 
 ## `line`
 
-Straight or polyline stroke through points (relative to x,y); height is normally 0 and colour comes from stroke.
+One straight segment from (x + points[0], y + points[1]) to (x + points[2], y + points[3]); height is normally 0 and colour comes from stroke.
 
 Origin: top-left. Fields below are in addition to `BaseElement`. unsupportedFields: none.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `type` | line | yes |  |
-| `points` | number[] | yes |  |
+| `points` | number[] | yes | exactly [x1, y1, x2, y2], offsets from x,y; a bent leader is two lines (LINE_POINTS_INVALID). |
 | `lineCap` | butt \| round \| square | no | default "round"; butt is the plain end. |
 | `lineJoin` | miter \| round \| bevel | no | default "round"; miter is the plain corner. |
 | `dash` | number[] | no | default []; dash and gap lengths in px, e.g. [8, 4]; [] for a solid line. |
 
 ## `arrow`
 
-Line with an arrowhead at its last point; pointerLength and pointerWidth size the head.
+Line with an arrowhead at its second point (points[2], points[3]); pointerLength and pointerWidth size the head.
 
 Origin: top-left. Fields below are in addition to `BaseElement`. unsupportedFields: none.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `type` | arrow | yes |  |
-| `points` | number[] | yes |  |
+| `points` | number[] | yes | exactly [x1, y1, x2, y2], offsets from x,y; a bent leader is two lines (LINE_POINTS_INVALID). |
 | `pointerLength` | number | no | >= 0, default 15 |
 | `pointerWidth` | number | no | >= 0, default 15 |
 | `lineCap` | butt \| round \| square | no | default "round"; butt is the plain end. |

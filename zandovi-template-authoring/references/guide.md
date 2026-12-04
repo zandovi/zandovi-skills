@@ -9,13 +9,13 @@ When the brief names a format, copy the preset's `width`, `height`, `unit`, `exp
 
 ## Coordinate origins
 
-Most elements use top-left origin: `x, y` is the top-left corner. Five types use centre origin, where `x, y` is the centre of the bounding box: `circle`, `ellipse`, `triangle`, `star`, `polygon`. To place one whose box starts at `(bx, by)`: `x = bx + width/2`, `y = by + height/2`. A circle at `x: 0, y: 0` is three-quarters off-canvas. Every visible element needs `width > 0`, `height > 0` and must overlap the viewport. `circle.radius` must equal `width / 2`.
+Most elements use top-left origin: `x, y` is the top-left corner. Five types use centre origin, where `x, y` is the box centre: `circle`, `ellipse`, `triangle`, `star`, `polygon`. To place one whose box starts at `(bx, by)`: `x = bx + width/2`, `y = by + height/2`. A circle at `x: 0, y: 0` is three-quarters off-canvas. Every visible element needs `width > 0`, `height > 0` and must overlap the viewport. `circle.radius` must equal `width / 2`.
 
 ## Field names
 
 - Colour of text and shapes is `fill` (`{ type: "solid", color: "#hex" }`), not `color`; transparent is `color: "transparent"`. Icons use `iconColor` and `iconStrokeWidth`.
 - Text alignment is `align`, not `textAlign`; wrapping is `wrap: "word" | "char" | "none"`, not `wordWrap`; dashes are `dash`, not `dashArray`; arrows use `pointerLength`.
-- Omit a field that is at its default and set it only when the value differs; the API fills omitted fields from the table below before validating. Always set `id, x, y, width, height`, `fill` (not on `group`) and the type's own required fields (`text`, `fontFamily`, `fontSize` on `text`; `points` on `line`/`arrow`). A `strokeWidth` above 0 without `stroke` draws black.
+- Omit a field that is at its default and set it only when the value differs; the API fills omitted fields from the table below before validating. Always set `id, x, y, width, height`, `fill` (not on `group`) and the type's own required fields (`text`, `fontFamily`, `fontSize` on `text`; `points: [x1, y1, x2, y2]` on `line`/`arrow`). A `strokeWidth` above 0 without `stroke` draws black.
 - `cornerRadius` is required on `rectangle`, `image` and `curvedRectangle`; `radius` on `circle`; `innerRadius` + `outerRadius` on `star` (no `radius`); `variant` on `triangle`.
 - Colours are parseable CSS colours, including `rgba()` and `#rrggbbaa`; alpha renders as transparency. Gradients on element fills and backgrounds use fractions of the bounding box (0..1; linear ends may overshoot), never pixels: an element's `fill.type` is `solid`, `linear` or `radial` (`"fill": {"type": "linear", "colorStops": [...], "startPoint": {...}, "endPoint": {...}}`); `type: "gradient"` and the extra `gradient` wrapper key exist only on `background` (`"background": {"type": "gradient", "gradient": {"type": "linear", ...}}`). A gradient painting as a flat colour has pixel points (`GRADIENT_POINT_OUT_OF_RANGE`).
 

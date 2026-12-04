@@ -37,4 +37,5 @@
 | `GROUP_EMPTY` | warning | A group has no children. |
 | `ELEMENT_OCCLUDED` | warning | A non-variable visible element is fully covered by a later opaque, unrotated rectangle or image. |
 | `GRADIENT_POINT_OUT_OF_RANGE` | warning | A gradient point looks like pixels: a linear startPoint or endPoint lies more than one box diagonal from the box centre, or a radial centerPoint or radius lies outside 0..1. The renderer reads them as fractions of the painted box, so pixel values stretch the gradient far past the element and it paints as a flat colour. |
+| `LINE_POINTS_INVALID` | error | A line or arrow's points is not exactly [x1, y1, x2, y2]. Both renderers draw one straight segment through the first two points: extra points (a polyline or bent leader) are dropped and fewer than four numbers draw nothing. |
 <!-- /generated:rules -->
