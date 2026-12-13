@@ -201,7 +201,7 @@ Origin: top-left. Fields below are in addition to `BaseElement`. unsupportedFiel
 |---|---|---|---|
 | `type` | image | yes |  |
 | `src` | string | yes |  |
-| `crop` | ImageCrop | no |  |
+| `crop` | ImageCrop | no | The part of the picture at src that is shown, in pixels of that picture, x and y counted from its top-left corner; objectFit then fits that part into the box. Cut to the picture's edges; ignored when it lies outside the picture or is under 1 px, and on an image variable (isPlaceholder: true). |
 | `filters` | ImageFilters | no | Accepted and stored, but rendered by neither the editor nor the renderer. |
 | `cornerRadius` | number | yes | >= 0 |
 | `isPlaceholder` | boolean \| null | no |  |
